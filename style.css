@@ -1,0 +1,255 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: black;
+  font-family: Arial, Helvetica, sans-serif;
+  color: white;
+  overflow-x: hidden;
+}
+
+.main {
+  background-image: url(https://github.com/CodeWithHarry/Sigma-Web-Dev-Course/blob/main/Video%2053/assets/images/bg.jpg?raw=true);
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  height: 100vh;
+  position: relative;
+}
+
+.main .box {
+  filter: opacity(0.55);
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.3));
+  position: absolute;
+  top: 0;
+  left: 0;
+  animation: fadeBg 8s ease-in-out infinite alternate;
+}
+
+@keyframes fadeBg {
+  from { opacity: 0.5; }
+  to   { opacity: 0.8; }
+}
+
+nav {
+  max-width: 80vw;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  padding-top: 15px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+nav.scrolled {
+  background-color: rgba(0, 0, 0, 0.85);
+  transform: translateY(2px);
+}
+
+.logo img {
+  height: 40px;
+  cursor: pointer;
+  transition: transform 0.4s ease;
+}
+.logo img:hover {
+  transform: scale(1.15) rotate(-3deg);
+}
+
+.button button {
+  margin-left: 10px;
+  border: none;
+  transition: transform 0.3s ease;
+}
+.button button:hover {
+  transform: scale(1.08) translateY(-2px);
+}
+
+#select select {
+  color: white;
+  background-color: rgba(25, 23, 23, 0.9);
+  font-weight: bold;
+  font-size: 15px;
+  border-radius: 7px;
+  padding: 6px;
+  width: 120px;
+  height: 40px;
+  border: 1px solid gray;
+  cursor: pointer;
+}
+
+#sing {
+  font-size: 14px;
+  background-color: red;
+  color: white;
+  font-weight: bold;
+  border-radius: 6px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+#sing:hover {
+  background-color: darkred;
+  transform: scale(1.1);
+}
+
+.hero {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+  gap: 20px;
+  padding: 0 10px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+.hero.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero > :first-child {
+  font-weight: bolder;
+  font-size: 50px;
+  line-height: 1.2;
+}
+
+.typing {
+  border-right: 3px solid red;
+  white-space: nowrap;
+  overflow: hidden;
+  animation: blink 0.7s infinite;
+}
+@keyframes blink {
+  0% { border-color: transparent; }
+  50% { border-color: red; }
+  100% { border-color: transparent; }
+}
+
+.hero > :nth-child(2) {
+  font-size: 24px;
+  font-weight: 500;
+  animation: fadeIn 2s ease forwards;
+}
+.hero > :nth-child(3) {
+  font-size: 20px;
+  font-weight: 400;
+  animation: fadeIn 3s ease forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero .down {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: fadeIn 4s ease forwards;
+}
+
+.hero input {
+  width: 280px;
+  border-radius: 4px;
+  height: 45px;
+  background-color: rgba(50, 43, 43, 0.9);
+  color: white;
+  font-weight: bold;
+  padding: 0 15px;
+  border: 1px solid rgb(200, 200, 200);
+  outline: none;
+  transition: border 0.3s ease, transform 0.3s ease;
+}
+.hero input:focus {
+  border: 2px solid red;
+  transform: scale(1.03);
+}
+
+.hero button {
+  width: 130px;
+  height: 45px;
+  background-color: red;
+  color: white;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.hero button:hover {
+  background-color: darkred;
+  transform: scale(1.1);
+}
+.hero button::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  top: var(--y);
+  left: var(--x);
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple 0.6s linear;
+}
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.line {
+  background-color: rgb(30, 31, 27);
+  height: 10px;
+  margin-top: 70px;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s ease;
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Scroll-down arrow */
+.scroll-down {
+  position: absolute;
+  bottom: 20px;
+  font-size: 28px;
+  animation: bounce 1.5s infinite;
+  cursor: pointer;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero > :first-child { font-size: 32px; }
+  .hero > :nth-child(2), .hero > :nth-child(3) { font-size: 18px; }
+  .hero input { width: 220px; }
+}

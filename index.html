@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netflix Clone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="main">
+    <nav id="navbar">
+      <div class="logo">
+        <img
+          src="https://raw.githubusercontent.com/CodeWithHarry/Sigma-Web-Dev-Course/b0acb01fa88ae0753ef903b8fc45fadb5efe1c2b/Video%2053/assets/images/logo.svg"
+          alt="Netflix Logo">
+      </div>
+      <div class="button">
+        <button id="select">
+          <select id="language" name="language">
+            <option value="eng">English</option>
+            <option value="hindi">Hindi</option>
+            <option value="chinese">Chinese</option>
+          </select>
+        </button>
+        <button id="sing">Sign In</button>
+      </div>
+    </nav>
+
+    <div class="box"></div>
+
+    <div class="hero" id="hero">
+      <span class="typing" id="typingText"></span>
+      <span>Join today. Cancel Anytime.</span>
+      <span>Ready to watch? Enter your email to create or restart your membership.</span>
+
+      <div class="down">
+        <div><input type="text" id="email" placeholder="Email Address"></div>
+        <div><button id="startBtn">Get Started</button></div>
+      </div>
+    </div>
+
+    <div class="scroll-down">⬇</div>
+  </div>
+
+  <div class="line reveal"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
